@@ -1,0 +1,25 @@
+Write-Host "Optimizing network for maximum performance..."
+
+# Reset TCP/IP stack
+netsh int ip reset
+
+# Reset Winsock
+netsh winsock reset
+
+# Set TCP auto-tuning to normal
+netsh interface tcp set global autotuninglevel=normal
+
+# Enable ECN capability
+netsh interface tcp set global ecncapability=enabled
+
+# Enable RSS (Receive Side Scaling)
+netsh interface tcp set global rss=enabled
+
+# Flush DNS
+ipconfig /flushdns
+
+# Renew IP
+ipconfig /release
+ipconfig /renew
+
+Write-Host "Done! Restart your PC."
